@@ -1,0 +1,228 @@
+/* DiscountKit — Starlight Custom CSS Overrides */
+/* Maps DiscountKit design tokens to Starlight's CSS variable system */
+
+/* ---- DARK MODE (Starlight default) ---- */
+:root[data-theme="dark"],
+:root {
+  /* Accent colors */
+  --sl-color-accent-low: rgba(124, 124, 255, 0.15);
+  --sl-color-accent: #7c7cff;
+  --sl-color-accent-high: #b8b8ff;
+
+  /* Background colors */
+  --sl-color-bg: #0a0a0f;
+  --sl-color-bg-nav: rgba(10, 10, 15, 0.92);
+  --sl-color-bg-sidebar: #12121a;
+  --sl-color-bg-inline-code: #0d0d18;
+
+  /* Text colors */
+  --sl-color-text: #e8e8f0;
+  --sl-color-text-accent: #7c7cff;
+  --sl-color-gray-1: #e8e8f0;
+  --sl-color-gray-2: #c8c8da;
+  --sl-color-gray-3: #8888aa;
+  --sl-color-gray-4: #555577;
+  --sl-color-gray-5: #2a2a3a;
+  --sl-color-gray-6: #1e1e2a;
+  --sl-color-black: #0a0a0f;
+  --sl-color-white: #e8e8f0;
+
+  /* Border colors */
+  --sl-color-hairline: #2a2a3a;
+  --sl-color-hairline-light: #1e1e2a;
+  --sl-color-hairline-shade: #16161f;
+
+  /* Typography */
+  --sl-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sl-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Text size */
+  --sl-text-base: 1rem;
+  --sl-text-sm: 0.875rem;
+  --sl-text-xs: 0.75rem;
+
+  /* Shadows */
+  --sl-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --sl-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --sl-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- LIGHT MODE ---- */
+:root[data-theme="light"] {
+  /* Accent colors */
+  --sl-color-accent-low: rgba(90, 90, 238, 0.12);
+  --sl-color-accent: #5a5aee;
+  --sl-color-accent-high: #3333cc;
+
+  /* Background colors */
+  --sl-color-bg: #f8f8fc;
+  --sl-color-bg-nav: rgba(248, 248, 252, 0.92);
+  --sl-color-bg-sidebar: #f0f0f7;
+  --sl-color-bg-inline-code: #eeeef8;
+
+  /* Text colors */
+  --sl-color-text: #1a1a2e;
+  --sl-color-text-accent: #5a5aee;
+  --sl-color-gray-1: #1a1a2e;
+  --sl-color-gray-2: #2a2a42;
+  --sl-color-gray-3: #5a5a7a;
+  --sl-color-gray-4: #9898b8;
+  --sl-color-gray-5: #d4d4e8;
+  --sl-color-gray-6: #e4e4f0;
+  --sl-color-black: #1a1a2e;
+  --sl-color-white: #f8f8fc;
+
+  /* Border colors */
+  --sl-color-hairline: #d4d4e8;
+  --sl-color-hairline-light: #e4e4f0;
+  --sl-color-hairline-shade: #ebebf5;
+
+  /* Typography — same as dark */
+  --sl-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sl-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Shadows */
+  --sl-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --sl-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --sl-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* ---- NAV HEADER ---- */
+.site-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 1.05rem;
+}
+
+/* Nav bar backdrop */
+header.header {
+  background: var(--sl-color-bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+
+/* ---- SIDEBAR ---- */
+.sidebar-pane {
+  background: var(--sl-color-bg-sidebar);
+  border-right: 1px solid var(--sl-color-hairline-light);
+}
+
+/* Sidebar group labels */
+.group-label span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sl-color-accent);
+}
+
+/* Active sidebar item */
+a[aria-current="page"] {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent);
+  font-weight: 600;
+}
+
+a[aria-current="page"]:hover {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+}
+
+/* ---- CONTENT ---- */
+.content-panel {
+  background: var(--sl-color-bg);
+}
+
+/* Headings */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+  letter-spacing: -0.02em;
+  color: var(--sl-color-text);
+}
+
+/* Inline code */
+.sl-markdown-content :not(pre) > code {
+  background: var(--sl-color-bg-inline-code);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+  font-family: var(--sl-font-mono);
+  font-size: 0.88em;
+  color: var(--sl-color-accent-high);
+}
+
+/* Code blocks */
+.sl-markdown-content pre {
+  background: var(--sl-color-bg-inline-code);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 8px;
+  font-family: var(--sl-font-mono);
+}
+
+/* Links */
+.sl-markdown-content a {
+  color: var(--sl-color-accent);
+  text-decoration-color: var(--sl-color-accent-low);
+}
+
+.sl-markdown-content a:hover {
+  color: var(--sl-color-accent-high);
+  text-decoration-color: var(--sl-color-accent);
+}
+
+/* Blockquote / asides */
+.sl-markdown-content blockquote {
+  border-left-color: var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+}
+
+/* ---- SEARCH ---- */
+.search-dialog {
+  background: var(--sl-color-bg-sidebar);
+  border: 1px solid var(--sl-color-hairline);
+}
+
+/* ---- THEME TOGGLE BUTTON ---- */
+starlight-theme-select select {
+  color: var(--sl-color-text);
+}
+
+/* ---- PAGE FOOTER / PAGINATION ---- */
+.pagination-links a {
+  border-color: var(--sl-color-hairline);
+  background: var(--sl-color-bg-sidebar);
+}
+
+.pagination-links a:hover {
+  border-color: var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+}
+
+/* ---- TABLE OF CONTENTS ---- */
+.right-sidebar a[aria-current="true"],
+starlight-toc a[aria-current="true"] {
+  color: var(--sl-color-accent);
+  border-left-color: var(--sl-color-accent);
+  font-weight: 600;
+}
+
+/* ---- CALLOUT / NOTE BOXES ---- */
+.starlight-aside {
+  border-color: var(--sl-color-accent);
+}
+
+.starlight-aside--note {
+  --sl-color-asides-text-accent: var(--sl-color-accent);
+  border-color: var(--sl-color-accent-low);
+  background: var(--sl-color-accent-low);
+}
+
+/* ---- BADGE ---- */
+.sl-badge {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-accent-high);
+  background: var(--sl-color-accent-low);
+}

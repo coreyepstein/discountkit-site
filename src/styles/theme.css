@@ -1,0 +1,80 @@
+/* DiscountKit Shared Theme Variables */
+/* Supports: prefers-color-scheme + [data-theme] attribute for manual toggle */
+
+/* ---- DARK THEME (default) ---- */
+:root,
+[data-theme="dark"] {
+  --color-bg: #0a0a0f;
+  --color-bg-secondary: #12121a;
+  --color-bg-card: #16161f;
+  --color-border: #2a2a3a;
+  --color-border-subtle: #1e1e2a;
+  --color-text: #e8e8f0;
+  --color-text-muted: #8888aa;
+  --color-text-subtle: #555577;
+  --color-accent: #7c7cff;
+  --color-accent-hover: #9898ff;
+  --color-accent-dim: rgba(124, 124, 255, 0.12);
+  --color-green: #4ade80;
+  --color-code-bg: #0d0d18;
+  --color-code-border: #2a2a3a;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Theme toggle icon state */
+  --theme-toggle-icon: "☀️";
+
+  /* Nav transparency */
+  --nav-bg: rgba(10, 10, 15, 0.85);
+
+  color-scheme: dark;
+}
+
+/* ---- LIGHT THEME ---- */
+[data-theme="light"] {
+  --color-bg: #f8f8fc;
+  --color-bg-secondary: #f0f0f7;
+  --color-bg-card: #ffffff;
+  --color-border: #d4d4e8;
+  --color-border-subtle: #e4e4f0;
+  --color-text: #1a1a2e;
+  --color-text-muted: #5a5a7a;
+  --color-text-subtle: #9898b8;
+  --color-accent: #5a5aee;
+  --color-accent-hover: #4444dd;
+  --color-accent-dim: rgba(90, 90, 238, 0.10);
+  --color-green: #22c55e;
+  --color-code-bg: #eeeef8;
+  --color-code-border: #d4d4e8;
+
+  /* Theme toggle icon state */
+  --theme-toggle-icon: "🌙";
+
+  /* Nav transparency */
+  --nav-bg: rgba(248, 248, 252, 0.88);
+
+  color-scheme: light;
+}
+
+/* ---- SYSTEM PREFERENCE: LIGHT ---- */
+/* Applied when no [data-theme] is set and user OS prefers light */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not([data-theme="light"]) {
+    --color-bg: #f8f8fc;
+    --color-bg-secondary: #f0f0f7;
+    --color-bg-card: #ffffff;
+    --color-border: #d4d4e8;
+    --color-border-subtle: #e4e4f0;
+    --color-text: #1a1a2e;
+    --color-text-muted: #5a5a7a;
+    --color-text-subtle: #9898b8;
+    --color-accent: #5a5aee;
+    --color-accent-hover: #4444dd;
+    --color-accent-dim: rgba(90, 90, 238, 0.10);
+    --color-green: #22c55e;
+    --color-code-bg: #eeeef8;
+    --color-code-border: #d4d4e8;
+    --nav-bg: rgba(248, 248, 252, 0.88);
+    color-scheme: light;
+  }
+}

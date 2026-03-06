@@ -1,0 +1,6 @@
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DiscountKit logo">
+  <!-- Purple rounded square background -->
+  <rect width="28" height="28" rx="6" fill="#7c7cff"/>
+  <!-- DK text mark -->
+  <text x="14" y="19.5" font-size="13" font-weight="800" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" letter-spacing="-0.5">DK</text>
+</svg>

@@ -7,7 +7,7 @@ export default defineConfig({
       title: "DiscountKit",
       description:
         "Universal discount language, platform adapters, and UI primitives for ecommerce.",
-      customCss: [],
+      customCss: ['./src/styles/custom.css'],
       social: {
         github: "https://github.com/coreyepstein/discountkit",
       },

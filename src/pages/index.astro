@@ -2,12 +2,14 @@
 import Hero from "../components/Hero.astro";
 import Features from "../components/Features.astro";
 import PlatformLogos from "../components/PlatformLogos.astro";
+import "../styles/theme.css";
 import "../styles/landing.css";
 
 const title = "DiscountKit — Universal discount language for ecommerce";
 const description =
   "Universal discount language, platform adapters, and UI primitives for ecommerce. One type system, every platform.";
 const canonicalUrl = "https://discountkit.dev/";
+const ogImage = "https://discountkit.dev/og-image.svg";
 ---
 
 <!doctype html>
@@ -23,16 +25,35 @@ const canonicalUrl = "https://discountkit.dev/";
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <title>{title}</title>
+
+    <!-- Inline script: apply saved theme before paint to prevent flash -->
+    <script is:inline>
+      (function() {
+        var theme = 'dark';
+        try {
+          var stored = localStorage.getItem('starlight-theme');
+          if (stored === 'light' || stored === 'dark') { theme = stored; }
+          else if (window.matchMedia('(prefers-color-scheme: light)').matches) { theme = 'light'; }
+        } catch(e) {
+          if (window.matchMedia('(prefers-color-scheme: light)').matches) { theme = 'light'; }
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
   </head>
 
   <body>
@@ -70,6 +91,12 @@ const canonicalUrl = "https://discountkit.dev/";
           </li>
           <li>
             <a href="/getting-started/quick-start/" class="nav__cta">Get started</a>
+          </li>
+          <li>
+            <button class="nav__theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+              <span class="theme-icon theme-icon--dark" aria-hidden="true">☀️</span>
+              <span class="theme-icon theme-icon--light" aria-hidden="true">🌙</span>
+            </button>
           </li>
         </ul>
       </div>
@@ -144,6 +171,30 @@ const canonicalUrl = "https://discountkit.dev/";
             hamburger.setAttribute('aria-expanded', 'false');
             navLinks.classList.remove('nav__links--open');
           });
+        });
+      }
+
+      // Theme toggle handler
+      const themeToggle = document.querySelector('.nav__theme-toggle');
+      const html = document.documentElement;
+
+      function getEffectiveTheme() {
+        try {
+          const stored = localStorage.getItem('starlight-theme');
+          if (stored === 'light' || stored === 'dark') return stored;
+        } catch(e) {}
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function applyTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        try { localStorage.setItem('starlight-theme', theme); } catch(e) {}
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const current = getEffectiveTheme();
+          applyTheme(current === 'dark' ? 'light' : 'dark');
         });
       }
     </script>
