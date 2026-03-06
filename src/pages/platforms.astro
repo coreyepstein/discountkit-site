@@ -1,0 +1,140 @@
+---
+import ComparisonTable from "../components/ComparisonTable.astro";
+import "../styles/landing.css";
+
+const title = "Platform Comparison — DiscountKit";
+const description =
+  "See which discount features are supported across Shopify, BigCommerce, WooCommerce, and Magento. Choose the right platform adapter for your stack.";
+const canonicalUrl = "https://discountkit.dev/platforms";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="/" class="nav__logo" aria-label="DiscountKit home">
+          <div class="nav__logo-mark" aria-hidden="true">DK</div>
+          DiscountKit
+        </a>
+
+        <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav__links" id="nav-links" role="list">
+          <li><a href="/platforms" class="nav__link--active">Platforms</a></li>
+          <li><a href="/getting-started/quick-start/">Docs</a></li>
+          <li><a href="/adapters/shopify/">Adapters</a></li>
+          <li><a href="/react/hooks/">React</a></li>
+          <li><a href="/api/core-types/">API</a></li>
+          <li>
+            <a
+              href="https://github.com/coreyepstein/discountkit"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub repository"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="/getting-started/quick-start/" class="nav__cta">Get started</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main id="main-content" class="platforms-page">
+      <div class="platforms-page__inner">
+
+        <header class="platforms-page__header">
+          <span class="section-label">Platform Support</span>
+          <h1 class="section-title">Feature compatibility<br />across every platform</h1>
+          <p class="section-desc">
+            DiscountKit adapters map a unified discount type system to each platform's native APIs.
+            Use this table to understand what's available before choosing your adapter.
+          </p>
+        </header>
+
+        <ComparisonTable />
+
+        <div class="platforms-page__cta">
+          <a href="/adapters/shopify/" class="btn btn--primary">
+            <span class="btn__icon">⚡</span>
+            Browse adapter docs
+          </a>
+          <a href="/getting-started/quick-start/" class="btn btn--secondary">
+            Quick Start Guide
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <span class="footer__brand">DiscountKit</span>
+        <ul class="footer__links" role="list">
+          <li><a href="/getting-started/quick-start/">Docs</a></li>
+          <li><a href="https://www.npmjs.com/package/@discountkit/core" target="_blank" rel="noopener noreferrer">npm</a></li>
+          <li><a href="https://github.com/coreyepstein/discountkit" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+        <span class="footer__copy">MIT License</span>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile navigation hamburger menu handler
+      const hamburger = document.querySelector('.nav__hamburger');
+      const navLinks = document.querySelector('.nav__links');
+
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+          const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+          hamburger.setAttribute('aria-expanded', String(!isExpanded));
+          navLinks.classList.toggle('nav__links--open');
+        });
+
+        // Close menu when a link is clicked
+        const links = navLinks.querySelectorAll('a');
+        links.forEach((link) => {
+          link.addEventListener('click', () => {
+            hamburger.setAttribute('aria-expanded', 'false');
+            navLinks.classList.remove('nav__links--open');
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

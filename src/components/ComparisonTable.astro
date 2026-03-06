@@ -1,0 +1,166 @@
+---
+type SupportLevel = "yes" | "no" | "warn";
+
+interface FeatureRow {
+  name: string;
+  shopify: SupportLevel;
+  bigcommerce: SupportLevel;
+  woocommerce: SupportLevel;
+  magento: SupportLevel;
+  shopify_note?: string;
+  bigcommerce_note?: string;
+  woocommerce_note?: string;
+  magento_note?: string;
+}
+
+// Platform comparison data
+const features: FeatureRow[] = [
+  {
+    name: "Percentage Discount",
+    shopify: "yes",
+    bigcommerce: "yes",
+    woocommerce: "yes",
+    magento: "yes",
+  },
+  {
+    name: "Fixed Amount Discount",
+    shopify: "yes",
+    bigcommerce: "yes",
+    woocommerce: "yes",
+    magento: "yes",
+  },
+  {
+    name: "Free Shipping",
+    shopify: "yes",
+    bigcommerce: "yes",
+    woocommerce: "yes",
+    magento: "yes",
+  },
+  {
+    name: "Buy X Get Y (BXGY)",
+    shopify: "yes",
+    bigcommerce: "no",
+    woocommerce: "no",
+    magento: "yes",
+  },
+  {
+    name: "Dynamic Codes",
+    shopify: "yes",
+    bigcommerce: "no",
+    woocommerce: "no",
+    magento: "yes",
+  },
+  {
+    name: "Auto-apply",
+    shopify: "yes",
+    bigcommerce: "no",
+    woocommerce: "no",
+    magento: "yes",
+  },
+  {
+    name: "Subscription Discounts",
+    shopify: "yes",
+    bigcommerce: "no",
+    woocommerce: "no",
+    magento: "warn",
+    magento_note: "Partial",
+  },
+  {
+    name: "Combine Rules",
+    shopify: "yes",
+    bigcommerce: "no",
+    woocommerce: "warn",
+    woocommerce_note: "Binary",
+    magento: "warn",
+    magento_note: "Binary",
+  },
+];
+
+const platforms: { key: keyof FeatureRow; label: string }[] = [
+  { key: "shopify", label: "Shopify" },
+  { key: "bigcommerce", label: "BigCommerce" },
+  { key: "woocommerce", label: "WooCommerce" },
+  { key: "magento", label: "Magento" },
+];
+
+function getIndicator(level: SupportLevel): string {
+  if (level === "yes") return "✓";
+  if (level === "warn") return "⚠";
+  return "✗";
+}
+
+function getCellClass(level: SupportLevel): string {
+  if (level === "yes") return "cell--yes";
+  if (level === "warn") return "cell--warn";
+  return "cell--no";
+}
+
+function getAriaLabel(feature: string, level: SupportLevel, note: string | undefined, platform: string): string {
+  if (level === "yes") return `${feature}: Supported on ${platform}`;
+  if (level === "warn") return `${feature}: Partial support${note ? ` (${note})` : ""} on ${platform}`;
+  return `${feature}: Not supported on ${platform}`;
+}
+
+// Pre-compute cell data to avoid complex expressions in JSX
+const rows = features.map((feature) => ({
+  name: feature.name,
+  cells: platforms.map((p) => {
+    const level = feature[p.key] as SupportLevel;
+    const noteKey = (p.key + "_note") as keyof FeatureRow;
+    const note = feature[noteKey] as string | undefined;
+    return {
+      platform: p.label,
+      level,
+      note,
+      cellClass: getCellClass(level),
+      indicator: getIndicator(level),
+      ariaLabel: getAriaLabel(feature.name, level, note, p.label),
+    };
+  }),
+}));
+---
+
+<div class="comparison-wrap">
+  <div class="comparison-scroll">
+    <table class="comparison-table" aria-label="Platform feature comparison">
+      <thead>
+        <tr>
+          <th class="col-feature" scope="col">Feature</th>
+          {platforms.map((p) => (
+            <th class="col-platform" scope="col">{p.label}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td class="cell-feature">{row.name}</td>
+            {row.cells.map((cell) => (
+              <td class={`cell-indicator ${cell.cellClass}`} aria-label={cell.ariaLabel}>
+                <span class="indicator" aria-hidden="true">
+                  {cell.indicator}
+                </span>
+                {cell.note && <span class="indicator-note">{cell.note}</span>}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="comparison-legend" aria-label="Legend">
+    <div class="legend-item legend-item--yes">
+      <span class="legend-icon" aria-hidden="true">✓</span>
+      <span>Fully supported</span>
+    </div>
+    <div class="legend-item legend-item--warn">
+      <span class="legend-icon" aria-hidden="true">⚠</span>
+      <span>Partial support</span>
+    </div>
+    <div class="legend-item legend-item--no">
+      <span class="legend-icon" aria-hidden="true">✗</span>
+      <span>Not supported</span>
+    </div>
+  </div>
+</div>
