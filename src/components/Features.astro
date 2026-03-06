@@ -1,0 +1,54 @@
+---
+// Features grid component
+const features = [
+  {
+    icon: "⬡",
+    title: "Universal discount atoms",
+    desc: "One type system for percentage, fixed amount, free shipping, and BXGY discounts across all platforms. Write once, run anywhere.",
+    wide: false,
+  },
+  {
+    icon: "↔",
+    title: "Lossless round-trip adapters",
+    desc: "Platform-specific fields preserved in typed extensions. Zero data loss on normalize/denormalize — nothing silently dropped.",
+    wide: false,
+  },
+  {
+    icon: "✓",
+    title: "Capability validation before you create",
+    desc: "Know exactly what a platform supports — and what it silently drops — before making API calls. Catch incompatibilities at development time, not in production.",
+    wide: true,
+  },
+  {
+    icon: "◈",
+    title: "Headless React primitives",
+    desc: "Hooks and compound components for building any discount UI, for any platform. Bring your own styles.",
+    wide: false,
+  },
+  {
+    icon: "✦",
+    title: "Styled UI kit",
+    desc: "Drop-in discount management with CSS custom property theming. Light, dark, and system modes out of the box.",
+    wide: false,
+  },
+];
+---
+
+<section class="features">
+  <span class="section-label">Why DiscountKit</span>
+  <h2 class="section-title">Stop rewriting discount logic<br />for every platform</h2>
+  <p class="section-desc">
+    Every ecommerce platform has its own discount API — different field names, different data shapes,
+    different capabilities. DiscountKit gives you a single model that works everywhere.
+  </p>
+
+  <div class="features__grid">
+    {features.map((f) => (
+      <div class={`feature-card${f.wide ? " feature-card--wide" : ""}`}>
+        <div class="feature-card__icon" aria-hidden="true">{f.icon}</div>
+        <h3 class="feature-card__title">{f.title}</h3>
+        <p class="feature-card__desc">{f.desc}</p>
+      </div>
+    ))}
+  </div>
+</section>
